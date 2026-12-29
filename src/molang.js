@@ -478,7 +478,7 @@ function Molang() {
 					case 125:	return MathUtil.randomInt(iterateExp(T.a, context), iterateExp(T.b, context));
 					case 126:	return MathUtil.minAngle(iterateExp(T.a, context));
 					case 127:	return Math.sign(iterateExp(T.a, context));
-					case 128:	return Math.abs(iterateExp(T.a, context)) * Math.sign(iterateExp(T.b, context));
+					case 128:	return MathUtil.copySign(iterateExp(T.a, context), iterateExp(T.b, context));
 					case 129:	return MathUtil.inverseLerp(iterateExp(T.a, context), iterateExp(T.b, context), iterateExp(T.c, context));
 				}
 				if (T.operator >= 200) {

@@ -62,6 +62,14 @@ test('Negation', '!variable.value ? 100 : (10 + !variable.nothing)', 11, {'varia
 
 test('Sign', 'Math.copy_sign(-5, 30) + Math.sign(-100)', 4)
 
+test('Copy positive zero sign', 'math.copy_sign(-3, 0)', 3)
+
+test('Copy negative zero sign', 'math.copy_sign(3, -0)', -3)
+
+test('Copy negative sign', 'math.copy_sign(3, -2)', -3)
+
+test('Sign of zero', 'math.sign(0)', 0)
+
 test('Multiline', 'temp.test = 33; return temp.test * 2', 66)
 
 test('Return', 'temp.test = 4; return temp.test; return 5;', 4)
@@ -79,6 +87,12 @@ test('Lerprotate', 'Math.lerprotate(10, 380, 0.5) + Math.lerprotate(50, -10, 0.2
 test('Min Angle', 'math.min_angle(360*-20 + 20) + math.min_angle(359)', 19)
 
 test('Curves & Inverse Lerp', 'math.inverse_lerp(10, 50, 20) == 0.25 ? Math.round(Math.ease_out_cubic(4, 100, 0.6))', 94);
+
+test('Inverse lerp with equal bounds', 'math.inverse_lerp(5, 5, 7) + 1', 1)
+
+test('Inverse lerp with all arguments equal', 'math.inverse_lerp(5, 5, 5) + 1', 1)
+
+test('Inverse lerp extrapolation', 'math.inverse_lerp(0, 10, 20)', 2)
 
 test('Inverse Trigonometry', 'Math.round(Math.acos(-1) + Math.atan2(2, 4))', 207)
 

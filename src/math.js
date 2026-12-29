@@ -34,8 +34,14 @@ export default {
 	lerp(start, end, lerp) {
 		return start + (end - start) * lerp;
 	},
+	copySign(value, source) {
+		let sign = Math.sign(source);
+		if (sign === 0) sign = Object.is(sign, -0) ? -1 : 1;
+		return Math.abs(value) * sign;
+	},
 	inverseLerp(start, end, value) {
-		return (value-start) / (end-start)
+		let range = end - start;
+		return range === 0 ? 0 : (value - start) / range;
 	},
 	lerpRotate(start, end, lerp) {
 		let a = radify(start)
